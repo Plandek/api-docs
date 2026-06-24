@@ -2,13 +2,19 @@
 fragment OverrideFilters on OverrideFilters {
   sprintKey
   pastSprintKey
+  epicKey
+  featureKey
   dataSetKey
+  excludeDataSetKeys
+  itemIDs
   entitySetRefinement {
     boardsKeySet
+    buildPipelinesKeySet
     ciPipelinesKeySet
     monitoredServicesKeySet
     peopleKeySet
     repositoriesKeySet
+    sonarcloudProjectsKeySet
   }
   multiFilters {
     key

@@ -1,36 +1,33 @@
-
-fragment SprintCompletionSummaryForGeneric on SprintCompletionSummary {
-  id
+fragment SprintCompletionGeneralSummaryForGeneric on SprintCompletionGeneralSummary {
   key
   label
-  sprintKeys
-
-  startDate
-  endDate
-
   ticketValue
   value
+  countItems
+}
+
+fragment SprintCompletionPerSprintSummaryForGeneric on SprintCompletionPerSprintSummary {
+  key
+  label
+  sprintKey
+  ticketValue
+  value
+  countItems
   total {
-    ...SprintCompletionSummaryResult
+    ...SprintCompletionSummaryRecordForGeneric
   }
   completed {
-    ...SprintCompletionSummaryResult
+    ...SprintCompletionSummaryRecordForGeneric
   }
-
-  descoped {
-    ...SprintCompletionSummaryResult
-  }
-
   incomplete {
-    ...SprintCompletionSummaryResult
+    ...SprintCompletionSummaryRecordForGeneric
   }
-
   removed {
-    ...SprintCompletionSummaryResult
+    ...SprintCompletionSummaryRecordForGeneric
   }
 }
 
-fragment SprintCompletionSummaryResult on SprintCompletionSummaryResult {
+fragment SprintCompletionSummaryRecordForGeneric on SprintCompletionSummaryRecord {
   tickets
   value
   countItems
@@ -62,18 +59,6 @@ fragment TicketsScopeNumberSummary on TicketsScopeNumberSummary {
   countItems
   overrideFilters {
     ...OverrideFilters
-  }
-}
-
-fragment NumberSprintSummaryForGeneric on NumberSprintSummary {
-  key
-  label
-  sum
-  teamSize
-  value
-  sprint {
-    sprintKey
-    sprintLabel
   }
 }
 
@@ -122,16 +107,4 @@ fragment StatusBucketPercentageSummaryForGeneric on StatusBucketPercentageSummar
   key
   label
   value
-}
-
-fragment PRStatusSummary on PRStatusSummary {
-  key
-  label
-  status {
-    statusKey
-    label
-  }
-  value
-  numerator
-  countItems
 }

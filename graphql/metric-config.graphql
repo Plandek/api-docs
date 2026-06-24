@@ -1,24 +1,15 @@
-query($clientKey: KeyString!, $dataSetKey: KeyString!, $metricKey: MetricKey!) {
-  metricConfig(
-    clientKey: $clientKey
-    dataSetKey: $dataSetKey
-    metricKey: $metricKey
-  ) {
-    enabled
-    metricKey
-
-    facetConfigs {
+query ($input: CommitsMetricFacetsInput!) {
+  commitsMetricFacets(input: $input) {
+    filterConfig {
       key
       label
       valueType
       filterType
     }
-
-    breakdownConfigs {
+    values {
+      count
       key
       label
-      valueType
-      filterType
     }
   }
 }

@@ -1,21 +1,12 @@
 # Available Sprints
 
-query to get the list of the sprints available to be used with the given filters.
+Query to get the list of sprints available for a data set.
 
 Can be used to see which values of [`sprintKey`](./metric-input.md#sprintkey) are valid.
 
-
 ```graphql
-# Returns the list of sprints available for the given set of filters
-# `sprintDateRangeFieldOverride` determines which field to use as `dateRange.to`, either `rawEndDate` or `rawCompletedDate`
-query(
-  $filters: FiltersOnlyDataSetAndEntitiesInput!
-  $sprintDateRangeFieldOverride: SprintDateRangeField!
-) {
-  availableSprints(
-    filters: $filters
-    sprintDateRangeFieldOverride: $sprintDateRangeFieldOverride
-  ) {
+query ($clientKey: KeyString!, $dataSetKey: KeyString!) {
+  availableSprintsForDataSet(clientKey: $clientKey, dataSetKey: $dataSetKey) {
     sprintKey
     sprintLabel
     sprintDateRangeField
@@ -34,17 +25,9 @@ variables:
 
 ```json
 {
-  "filters": {
-    "clientKey": "plandek",
-    "dataSetKey": "all",
-    "entitySetRefinement": {
-      "boardsKeySet": { "type": "ALL" },
-      "peopleKeySet": { "type": "ALL" },
-      "repositoriesKeySet": { "type": "ALL" },
-      "ciPipelinesKeySet": { "type": "ALL" },
-      "monitoredServicesKeySet": { "type": "ALL" }
-    }
-  },
-  "sprintDateRangeFieldOverride": "END_DATE"
+  "clientKey": "plandek",
+  "dataSetKey": "all"
 }
 ```
+
+To scope sprints by entity filters, use `currentSprint`, `lastSprint`, or `sprintForFilters` with a full [`FiltersInput`](./metric-input.md#filters) instead.

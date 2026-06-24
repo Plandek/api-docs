@@ -1,0 +1,13 @@
+query ($input: CommitsMetricFacetsInput!) {
+  commitsMetricFacets(input: $input) {
+    filterConfig {
+      key
+      label
+    }
+    values {
+      count
+      key
+      label
+    }
+  }
+}

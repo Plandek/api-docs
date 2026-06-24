@@ -1,0 +1,5 @@
+query GenericMetric($input: GenericMetricInput!) {
+  genericMetricResponse(input: $input) {
+    ...GenericMetricResponse
+  }
+}

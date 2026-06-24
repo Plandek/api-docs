@@ -2,8 +2,12 @@
   "name": "@plandek/api-docs",
   "version": "0.0.1",
   "description": "docs for api.plandek.com",
+  "type": "module",
   "scripts": {
-    "fix": "prettier \"src/**/*.{js,jsx,ts,tsx,graphql}\" --write"
+    "sync-schema": "node scripts/sync-schema-from-nextgen.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "fix": "prettier \"**/*.{js,jsx,ts,tsx,graphql,md,mjs}\" --write"
   },
   "repository": {
     "type": "git",
@@ -14,7 +18,9 @@
   },
   "homepage": "https://github.com/plandek/api-docs#readme",
   "devDependencies": {
-    "prettier": "^2.2.0"
+    "graphql": "^16.10.0",
+    "prettier": "^2.2.0",
+    "vitest": "^3.0.5"
   },
   "dependencies": {}
 }

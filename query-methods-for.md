@@ -69,7 +69,7 @@ A TimePoint in a time series will have an overrideFilters with everything blank 
 
 ### Details methods
 
-They will return the different items that are taken 
+They will return the different items that are taken into account for a metric value.
 
 The input should be the same as the input of the [metric query](#metric-methods), using the [overrideFilters of the value](#override-filters-for-each-value)
 
@@ -106,21 +106,12 @@ variables:
         "from": 0,
         "to": 100
       },
-      "sprintKey": null,
-      "pastSprintKey": null,
-      "entitySetRefinement": {
-        "boardsKeySet": { "type": "ALL" },
-        "peopleKeySet": { "type": "ALL" },
-        "repositoriesKeySet": { "type": "ALL" },
-        "ciPipelinesKeySet": { "type": "ALL" },
-        "monitoredServicesKeySet": { "type": "ALL" }
-      },
+      "sprintRulesOverride": {},
       "multiFilters": [],
       "boolFilters": [],
       "rangeFilters": []
     },
     "overrideFilters": {},
-    "sprintDateRangeFieldOverride": "END_DATE",
     "metricKey": "COMMITS_COUNT"
   }
 }
@@ -185,7 +176,6 @@ variables
   "input": {
     "metricKey": "COMMITS_COUNT",
     "overrideFilters": {},
-    "sprintDateRangeFieldOverride": "END_DATE",
     "filters": {
       "clientKey": "plandek",
       "dataSetKey": "all",
@@ -197,15 +187,7 @@ variables
         "from": 0,
         "to": 100
       },
-      "sprintKey": null,
-      "pastSprintKey": null,
-      "entitySetRefinement": {
-        "boardsKeySet": { "type": "ALL" },
-        "peopleKeySet": { "type": "ALL" },
-        "repositoriesKeySet": { "type": "ALL" },
-        "ciPipelinesKeySet": { "type": "ALL" },
-        "monitoredServicesKeySet": { "type": "ALL" }
-      },
+      "sprintRulesOverride": {},
       "multiFilters": [],
       "boolFilters": [],
       "rangeFilters": []

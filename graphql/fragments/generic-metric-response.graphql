@@ -9,8 +9,8 @@ fragment GenericMetricResponse on GenericMetricResponse {
   codeCycleTime {
     ...CodeCycleTimeResponseForGeneric
   }
-  codeCycleTimeByStatus {
-    ...CodeCycleTimeByStatusResponseForGeneric
+  codeCycleTimeByStage {
+    ...CodeCycleTimeByStageResponseForGeneric
   }
   codeKnowledgeMetric {
     ...CodeKnowledgeMetricResponseForGeneric
@@ -63,11 +63,8 @@ fragment GenericMetricResponse on GenericMetricResponse {
   sprintCompletion {
     ...SprintCompletionResponseForGeneric
   }
-  sprintValuePerTeamSizeMetric {
-    ...SprintValuePerTeamSizeMetricResponseForGeneric
-  }
-  ticketCommitHotspotsMetric {
-    ...TicketCommitHotspotsMetricResponseForGeneric
+  ticketHotspotsMetric {
+    ...TicketHotspotsMetricResponseForGeneric
   }
   ticketsMetric {
     ...TicketsMetricResponseForGeneric
@@ -88,7 +85,6 @@ fragment GenericMetricResponse on GenericMetricResponse {
     ...UnresolvedTicketsMetricResponseForGeneric
   }
 }
-
 
 fragment CommitPercentageMetricResponseForGeneric on CommitPercentageMetricResponse {
   summariesList {
@@ -139,9 +135,9 @@ fragment CodeCycleTimeResponseForGeneric on CodeCycleTimeResponse {
   }
 }
 
-fragment CodeCycleTimeByStatusResponseForGeneric on CodeCycleTimeByStatusResponse {
+fragment CodeCycleTimeByStageResponseForGeneric on CodeCycleTimeByStageResponse {
   summariesList {
-    ...PRStatusSummary
+    ...CodeCycleTimeStageSummaryForGeneric
   }
 }
 
@@ -206,18 +202,11 @@ fragment SpeedingTransitionsRateMetricResponseForGeneric on SpeedingTransitionsR
 }
 
 fragment SprintCompletionResponseForGeneric on SprintCompletionResponse {
-  summariesList {
-    ...SprintCompletionSummaryForGeneric
+  generalSummary {
+    ...SprintCompletionGeneralSummaryForGeneric
   }
-}
-
-fragment SprintValuePerTeamSizeMetricResponseForGeneric on SprintValuePerTeamSizeMetricResponse {
-  summary {
-    ...NumberSummaryForGeneric
-  }
-
-  sprintSummariesList {
-    ...NumberSprintSummaryForGeneric
+  sprintCompletionPerSprintList {
+    ...SprintCompletionPerSprintSummaryForGeneric
   }
 }
 
@@ -227,7 +216,7 @@ fragment TicketsMetricResponseForGeneric on TicketsMetricResponse {
   }
 }
 
-fragment TicketCommitHotspotsMetricResponseForGeneric on TicketCommitHotspotsMetricResponse {
+fragment TicketHotspotsMetricResponseForGeneric on TicketHotspotsMetricResponse {
   singleLevelSummariesList {
     hotspotType
     key
@@ -279,5 +268,15 @@ fragment TreemapResponseForGeneric on TreemapResponse {
 fragment UnresolvedTicketsMetricResponseForGeneric on UnresolvedTicketsMetricResponse {
   summariesList {
     ...NumberSummaryForGeneric
+  }
+}
+
+fragment CodeCycleTimeStageSummaryForGeneric on CodeCycleTimeStageSummary {
+  key
+  label
+  value
+  stage {
+    stageKey
+    label
   }
 }

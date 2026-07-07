@@ -1,6 +1,6 @@
 # Plandek API Docs
 
-Docs about the usage of [Plandek API](https://api.plandek.com).
+Docs about the usage of [Plandek API](https://api.plandek.com/graphql).
 
 It is a [GraphQL API](https://graphql.org/), which uses JWT tokens for [authentication](./m2m.md).
 
